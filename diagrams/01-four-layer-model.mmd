@@ -1,0 +1,11 @@
+flowchart TB
+  data["<b>Data</b> — the memory<br/>What happened, what exists, what changed"]
+  software["<b>Software</b> — the machinery<br/>Rules, routing, checklists, APIs, workflows"]
+  ai["<b>AI</b> — the reasoning clerk<br/>Extraction, comparison, drafting, classification"]
+  humans["<b>Humans</b> — the owners<br/>Judgment, escalation, relationships, improvement"]
+
+  data --> software
+  software --> ai
+  ai --> humans
+  humans -->|set direction, author knowledge| software
+  humans -->|verify, sign| data

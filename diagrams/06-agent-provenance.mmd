@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant Sys as Orchestration
+  participant Agent as Department Agent
+  participant Ext as External reads
+  participant Core as Canonical store
+  participant Human as Human / Audit
+
+  Sys->>Agent: work item + context bundle<br/>(what the system handed it)
+  Agent->>Ext: additional fetches<br/>(each logged, with the why)
+  Ext-->>Agent: data
+  Agent->>Agent: decide<br/>(output + rationale + confidence + version stamp)
+  Agent->>Core: proposed transition (if confident)
+  Core-->>Agent: recorded event
+  Agent-->>Human: draft / exception / confirmation
+  Note over Agent,Human: Failed or escalated invocations<br/>do NOT transition the object's state.

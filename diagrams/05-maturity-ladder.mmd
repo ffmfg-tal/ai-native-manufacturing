@@ -1,0 +1,11 @@
+flowchart LR
+  novel["New / ambiguous work<br/>(open-ended judgment)"]
+  ai["<b>AI face</b><br/>shadow → supervised → live<br/>eval set grows from corrections"]
+  crystallize{"Eval stable?<br/>Confidence high on a<br/>definable subset?<br/>Rules articulable?"}
+  system["<b>Software face</b><br/>deterministic rule<br/>conformance-tested"]
+  residual["Residual edge cases<br/>stay on the AI face"]
+
+  novel --> ai --> crystallize
+  crystallize -->|yes, for that subset| system
+  crystallize -->|not yet| ai
+  system -.->|new edge cases surface| residual --> ai

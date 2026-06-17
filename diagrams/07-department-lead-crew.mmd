@@ -1,0 +1,13 @@
+flowchart TB
+  lead["Department lead"]
+  sop["SOPs &amp; decision rules"]
+  queue["Queue &amp; exception view"]
+  ai["AI workers"]
+  humans["Human team"]
+  customers["Customers / vendors /<br/>internal partners"]
+
+  lead -->|authors &amp; evolves| sop
+  lead -->|monitors| queue
+  lead -->|directs &amp; evals| ai
+  lead -->|leads| humans
+  lead -->|owns| customers

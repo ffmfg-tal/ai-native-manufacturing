@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph write["Write path — the only way in"]
+    e["Event<br/>(proposed change)"]
+    p["Principal<br/>(who: human or agent)"]
+    c["correlation_id<br/>(idempotency key)"]
+    commit["commit()"]
+    e --> commit
+    p --> commit
+    c --> commit
+  end
+  subgraph store["Canonical store"]
+    log[("Append-only<br/>event log<br/>(chain-hashed)")]
+  end
+  subgraph read["Read path"]
+    proj["Projections<br/>(current state,<br/>read-only)"]
+  end
+  commit --> log
+  log --> proj

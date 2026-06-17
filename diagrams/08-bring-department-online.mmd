@@ -1,0 +1,12 @@
+flowchart LR
+  map["Map the<br/>real workflow"]
+  states["Name the states<br/>&amp; handoffs"]
+  sop["Write the SOP /<br/>rubric / checklist"]
+  model["Add the needed<br/>data model"]
+  app["Build the<br/>vertical software"]
+  shadow["Run in<br/>shadow mode"]
+  live["Promote<br/>to live"]
+  improve["Review exceptions<br/>&amp; improve"]
+
+  map --> states --> sop --> model --> app --> shadow --> live --> improve
+  improve -.->|exception volume drives revision| sop

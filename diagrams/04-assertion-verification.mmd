@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph assertion["An assertion (not yet a fact)"]
+    val["value<br/>(e.g. Ø0.250 ±0.002)"]
+    how["method:<br/>measured | computed |<br/>ai_inferred | human"]
+    conf["confidence"]
+    basis["basis:<br/>drawing / model / cert"]
+  end
+  subgraph verify["Verification (a permanent, signed event)"]
+    who["verified_by"]
+    when["verified_at"]
+    verdict["confirmed | corrected"]
+  end
+  assertion -->|human reviews| verify
+  verify -->|now a verified fact| fact["Verified fact<br/>(audit-anchored)"]

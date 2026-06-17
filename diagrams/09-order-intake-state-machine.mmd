@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> received: email classified as order; CPO materialized
+  received --> requirements_captured: lines / terms / flowdowns extracted
+  requirements_captured --> quote_compared: matched vs. original quote
+  quote_compared --> in_contract_review: comparison done
+  in_contract_review --> escalated: a discipline flagged
+  escalated --> in_contract_review: escalation cleared
+  in_contract_review --> confirmed: risk gate routes to agent or human
+  confirmed --> committed: SO + job(s) created
+  committed --> acknowledged: customer ack sent (commit-then-communicate)
+  acknowledged --> [*]
+  in_contract_review --> rejected: terminal
+  rejected --> [*]

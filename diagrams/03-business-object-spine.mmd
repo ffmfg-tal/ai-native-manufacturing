@@ -1,0 +1,13 @@
+flowchart LR
+  cpo["Customer PO"]
+  so["Sales Order"]
+  job["Job"]
+  receipt["Receipt / Material"]
+  quality["FAI / NCR / Inspection"]
+  shipment["Shipment"]
+  invoice["Invoice"]
+
+  cpo --> so --> job
+  job --> receipt
+  job --> quality
+  job --> shipment --> invoice
