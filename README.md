@@ -14,13 +14,13 @@ It is one long-form narrative with diagrams, written for people who build manufa
 
 | § | Section | The idea |
 |---|---|---|
-| 2 | The thesis | Office overhead stops scaling with topline; the moat is process knowledge in canonical form. |
+| 2 | The thesis | Intelligence is becoming an abundant, metered utility; the job is to make the firm *legible* to it. Accountability stays human; the moat is the owned substrate, not the rented intelligence — **data is the product, too**. |
 | 3 | The four-layer model | **Data / Software / AI / Humans** — and the key move: these are *kinds of activity (faces)*, not *kinds of service*. |
 | 4 | The Data layer | Event-sourced, append-only, chain-hashed canonical spine. Every mutation is an event; the work is a state transition on a business object. |
 | 5 | The ontology | The contract-manufacturer data model that fills the dark stretch of the thread — plus the **provenance & verification substrate** (every AI fact is an *assertion*, not a fact). |
 | 6 | The Software layer | Deterministic systems, and the **maturity ladder**: proven AI behavior graduates into testable code. AI is the R&D function that discovers which software to write. |
 | 7 | The AI layer | Agents as **first-class, scoped, audited principals** — invoked with bounded work items, confidence-gated, shadow-tested, with provenance discipline. |
-| 8 | The Human layer | Accountability is structural, not capability-based. The lead runs a mixed crew; the **verification seam is permanent**. |
+| 8 | The Human layer | Accountability is structural, not capability-based. The lead runs a mixed crew; the **accountability seam is permanent** while the verification burden narrows. |
 | 9 | The department vertical | The unit of delivery — a full-stack slice per department, SOP-driven, human-reviewed. How a department gets brought online. |
 | 10 | Operating discipline | **Crew Resource Management** for mixed human+agent crews — the failure-mode table and verifiable success criteria. |
 | 11 | Compliance as architecture | CMMC/CUI/ITAR as a *byproduct* of building correctly: the audit chain is the evidence; CUI-native, not CUI-gated; lease-based file control. |

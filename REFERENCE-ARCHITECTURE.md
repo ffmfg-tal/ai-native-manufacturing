@@ -47,15 +47,23 @@ If you build manufacturing software, the claim to evaluate is this: **the contra
 
 ## 2. The thesis
 
-A precision machine shop is perpetually constrained by skilled labor on the floor — machinists, programmers, inspectors. That constraint is real and physical; AI does not relieve it directly. What AI *does* relieve is the other thing that has always scaled with topline: **office overhead.** Order entry, quote drafting, vendor follow-up, status pings, document chasing, contract review, certification-package assembly. Historically every additional million in revenue dragged along its share of that overhead.
+For a century the binding input to a machine shop was a person who knew something — how to program the part, plan the process, run the machine, read the print, judge the inspection. Cognition was scarce, slow to train, and expensive, so a shop scaled the only way it could: hire more people who know things, and carry the overhead that grows alongside them.
 
-In an AI-native shop, that scaling stops. The strategic prize is three-part:
+That input has stopped being scarce. **Intelligence is becoming an abundant, metered utility** — wired into the firm like power, and climbing in capability with no ceiling in view. This is not a better tool bolted onto the old shop. It is electricity arriving at a factory built around a central steam shaft: the gain never came from swapping the engine for a motor — it came from re-laying the entire plant around distributed power. The shops that only changed the prime mover saw little; the ones that re-architected around the new input ran away from the field.
 
-1. **Office overhead becomes a near-zero variable cost.** The transactional work that grew with revenue gets absorbed by software and bounded AI.
-2. **The shop floor stays the binding constraint** — which is the *correct* constraint for a manufacturer to be bound by, because it's the one that throwing capital at (machines, people, automation) actually moves.
-3. **The moat is accumulated process knowledge in canonical form.** Every shop has deep process expertise. Almost none of it is written down in a form that software or AI can execute. The shop that captures it — as data, as code, as the rubrics its agents run on — compounds an advantage competitors can't copy by hiring.
+So the job is not "adopt AI." **The job is to restructure the firm and its operations to be legible to digital intelligence** — to take the physical, tacit, paper-and-tribal-knowledge reality of a machine shop and render it into something an intelligence can read, reason over, and act on. That is the whole game, and it is what this document is about. It has a definite shape:
 
-The shorthand: **data is the product, too.** The parts are the product the customer pays for; the structured record of how those parts came to be is the product that makes the *next* thousand parts cheaper, faster, and more certain to be right.
+- **A translation layer from physical to digital** — an ontology that turns parts, processes, materials, and judgments into canonical objects an agent can manipulate without guessing what anything means ([§5](#5-the-ontology--domain-made-canonical)).
+- **Scaffolding that makes the digital trustworthy** — immutability and a chained, append-only ledger, so the record can be reasoned *from*; plus software-defined primitives and paths, so work moves the same way every time ([§4](#4-the-data-layer--the-canonical-spine), [§6](#6-the-software-layer--deterministic-systems-and-the-maturity-ladder)).
+
+Build that, and the binding constraint stops being permanent. Every loop in the shop — first the cognitive ones (programming, planning, quoting, inspection reasoning), then the physical ones (the machines, the handling, the metal) — gets handed to intelligence as fast as it can be made legible and proven safe. There is no resting place where "this part is forever human." The constraint at any moment is simply *what you haven't made legible yet* — which is why you don't have to bet on how fast the frontier moves: **the shop that makes itself legible to digital intelligence wins at every timeline, and wins most under the fast one.**
+
+Two things hold while everything else crumbles, and they are the source of the durable advantage.
+
+1. **Accountability stays human.** When a machine becomes demonstrably safer than a person — autopilot, not the pilot — you are *obligated* to use it; the human still owns the outcome, signs the contract, and answers to the regulator and the court. That is a property of law and responsibility, not of capability, so it is the last construct standing as intelligence dissolves the rest. The human's job stops being to *do the work* and becomes to *manage the outcomes* — and to build the next loop once the current one runs itself.
+2. **The moat is the substrate, not the intelligence.** A utility is something anyone can buy; if a competitor rents the same models, the edge cannot be the models. It is the same answer as the electrical era — the advantage was never the power, it was the proprietary layout and process wired into it. Commodity intelligence applied to *your* canonical record — your routings, your rubrics, your history of what went wrong and why — is the thing a competitor cannot copy by signing the same model contract. **The intelligence is rented; the substrate is owned.**
+
+The shorthand: **data is the product, too.** The parts are what the customer pays for; the structured record of how those parts came to be is what turns commodity intelligence into *your* advantage — and makes the *next* thousand parts cheaper, faster, and more certain to be right.
 
 Everything below is the *how*. The four-layer model is the organizing idea; the rest is what each layer has to be true to make the thesis hold.
 
@@ -69,7 +77,7 @@ The platform is built on four layers. State them in the plainest possible langua
 
 - **Data** is the memory of the company — the canonical record of what happened, what exists, and what changed.
 - **Software** is the machinery that moves work the same way every time — rules, routing, checklists, APIs, state machines.
-- **AI** is the reasoning layer for fuzzy tasks — reading a messy PDF, comparing a PO to a quote, drafting an acknowledgment, classifying an inbound message.
+- **AI** is the reasoning layer for fuzzy tasks — reading a messy PDF, comparing a PO to a quote, drafting an acknowledgment, classifying an inbound message, proposing a machining sequence from a model — and the list grows as more of the shop is made legible to it.
 - **Humans** remain the accountable owners — judgment, escalation, customer trust, and the meta-cognition that keeps the whole stack honest.
 
 ### Layers are *kinds of activity*, not *kinds of service*
@@ -144,7 +152,7 @@ A consequence worth making explicit: **the work taxonomy is implicit in the stat
 
 ## 5. The ontology — domain made canonical
 
-The Data layer is the *machinery* of canonical truth. The **ontology** is the *vocabulary* — the precise, software-agnostic map of everything the Print-to-Part path touches. It is what fills the dark stretch of the digital thread.
+The Data layer is the *machinery* of canonical truth. The **ontology** is the *vocabulary* — the precise, software-agnostic map of everything the Print-to-Part path touches. It is the **translation layer from physical to digital**: the thing that turns the parts, processes, materials, and judgments of a machine shop into canonical objects an intelligence can read and reason over without guessing what anything means. It is what fills the dark stretch of the digital thread.
 
 A useful way to see where it sits is a four-layer stack of its own, from open standards up to the screens an operator touches:
 
@@ -186,7 +194,7 @@ Software faces get the treatment determinism allows: type-checked tests, conform
 
 ### The maturity ladder — AI face graduates to Software face
 
-The most important dynamic in the platform is the **graduation of proven AI behavior into deterministic systems.** This is the mechanism by which a shop accumulates process knowledge as a compounding asset rather than a stack of prompts.
+The most important dynamic in the platform is the **graduation of proven AI behavior into deterministic systems.** This is the mechanism by which a shop accumulates process knowledge as a compounding asset rather than a stack of prompts — the owned substrate a competitor cannot copy by renting the same models.
 
 ![The maturity ladder: AI face graduates to Software face](diagrams/05-maturity-ladder.svg)
 
@@ -290,7 +298,7 @@ The "humans become leaders" claim is hollow unless the lead's *daily work* is ev
 
 Today the posture is **AI-assisted humans:** AI does the mechanical work, a person does the cognitive work and verifies everything. As an agent's track record builds on a given kind of work, the verification gate narrows — from *review everything* to *review the exceptions* (low confidence, key characteristics, novel parts). The end state is **human-supported AI:** the AI runs a department's routine loop end-to-end, and the human concentrates into verification, judgment, and ownership of AI-produced work.
 
-The point that matters most, and the one to be most honest about: **the human verification step is not a temporary crutch that disappears when the AI gets good.** In AS9100 / ITAR / CMMC work it is *permanent* — it is the signed, auditable seam where accountability attaches ([§5](#5-the-ontology--domain-made-canonical), provenance substrate). What changes is not *whether* a human is in the loop; it's that they move to the *top* of the loop. The architecture is built so that seam is always present and always inspectable.
+The point that matters most, and the one to be most honest about: **human accountability is permanent — the verification *burden* is not.** As an agent earns its track record the burden narrows toward the exceptions, and where a machine becomes demonstrably safer than a person you are *obligated* to lean on it — autopilot, not the pilot. What never narrows is the signed, auditable seam where a named human takes ownership of the outcome ([§5](#5-the-ontology--domain-made-canonical), provenance substrate). In AS9100 / ITAR / CMMC work that seam is *structural*: it answers to a regulator and a court, not to model capability — which is why it is the last construct standing as intelligence dissolves the rest. What changes is not *whether* a human owns the work; it's that they move to the *top* of the loop. The architecture is built so that seam is always present and always inspectable.
 
 A concrete example at the front of the thread: a customer sends a 3D model and a drawing. The AI recognizes features, reads the GD&T, and proposes a routing — every item stamped with how it knows and how confident it is, dimensions measured off the model and never guessed. The engineer reviews and signs; the thread the AI couldn't read off geometry is *surfaced*, not buried. That signed review is the record. That is CAM-programming becoming a human-supported-AI loop without losing a shred of traceability.
 
@@ -451,7 +459,7 @@ The invariants the platform commits to. New systems and agents must respect them
 7. **Agents are invoked with discrete work items.** Bounded task, explicit provenance — what the system gave it, what it fetched, what it decided. Not auto-ranging (for now).
 8. **Knowledge artifacts skew human-readable.** Authoring is the binding constraint, not consumption. Markdown beats YAML beats schema; tooling adapts prose afterward.
 9. **The work is a state transition on a canonical business object.** No separate task system; the taxonomy is implicit in the state machines you already model.
-10. **The human verification seam is permanent.** In regulated work it never closes; it's where accountability attaches. Humans move to the top of the loop, not out of it.
+10. **The human accountability seam is permanent; the verification burden is not.** Ownership and signature stay human — that answers to a regulator and a court, not to model capability. The verification burden narrows toward the exceptions as agents earn trust. Humans move to the top of the loop, not out of it.
 11. **Domain code never touches infrastructure directly.** It talks to interfaces; concrete implementations live behind a boundary CI enforces. This is the portability and accreditation guarantee.
 12. **Everything controlled is CUI by default.** When in doubt, treat it as CUI. The boundary is the default home, not a special zone.
 
