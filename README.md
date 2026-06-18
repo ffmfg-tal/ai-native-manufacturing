@@ -1,4 +1,4 @@
-# AI-Native Manufacturing
+# AI-Native Contract Manufacturing
 
 **A reference architecture for running a precision contract manufacturer as an AI-native operation.**
 
