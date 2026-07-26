@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The NPI Operating System — AI-Native Contract Manufacturing Reference Architecture</title>
+<style>
+  :root {
+    --bg:#1a1a2e; --bg-card:#22223a; --bg-deep:#141424;
+    --fg:#ffffff; --fg-dim:#b8bcc8; --accent:#00b4d8; --accent-dark:#0077b6;
+    --gray:#6c757d; --orange:#e76f51; --green:#2a9d8f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--fg); font-family:Inter,"Helvetica Neue",-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.55; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px 80px; }
+  .brandbar { display:flex; align-items:baseline; gap:14px; padding:22px 0 14px; border-bottom:1px solid rgba(0,180,216,.35); }
+  .brandbar .co { font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:14px; }
+  .brandbar .co span { color:var(--accent); }
+  .brandbar .doc { color:var(--fg-dim); font-size:13px; }
+  h1 { font-size:clamp(26px,4vw,40px); font-weight:800; text-transform:uppercase; letter-spacing:.02em; margin:34px 0 8px; line-height:1.15; }
+  h1 .thin { color:var(--accent); }
+  .meta { color:var(--fg-dim); font-size:14px; margin-bottom:6px; }
+  h2 { font-size:21px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin:54px 0 18px; padding-bottom:8px; border-bottom:2px solid var(--accent-dark); }
+  h2 .n { color:var(--accent); margin-right:10px; }
+  h3 { font-size:16.5px; font-weight:700; margin:24px 0 10px; color:var(--accent); }
+  p { margin:0 0 14px; } p, li { color:#e8eaf0; } strong { color:var(--fg); }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  code { font-family:ui-monospace,"Cascadia Code",Consolas,monospace; font-size:.92em; color:#9be8fa; }
+  ul, ol { margin:0 0 16px 22px; } li { margin-bottom:7px; }
+  .card { background:var(--bg-card); border:1px solid rgba(0,180,216,.22); border-radius:10px; padding:22px 24px; margin:18px 0; }
+  .card.answer { border-left:5px solid var(--accent); background:linear-gradient(160deg,#22314a 0%,#22223a 70%); }
+  .card.warn { border-left:5px solid var(--orange); }
+  .card h3:first-child { margin-top:0; }
+  .kicker { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; margin:16px 0 22px; font-size:14px; }
+  .tablewrap { overflow-x:auto; }
+  th { text-align:left; padding:9px 10px; background:var(--accent-dark); color:#fff; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; }
+  td { padding:8px 10px; border-bottom:1px solid rgba(255,255,255,.09); vertical-align:top; color:#e2e5ee; }
+  tr:nth-child(even) td { background:rgba(255,255,255,.025); }
+  .ladder { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:18px 0; }
+  .rung { background:var(--bg-deep); border:1px solid rgba(0,180,216,.3); border-radius:8px; padding:13px 14px; font-size:13.5px; }
+  .rung b { display:block; color:var(--accent); font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px; }
+  .stackrow { display:grid; grid-template-columns:190px 1fr; gap:0; border-bottom:1px solid rgba(255,255,255,.09); padding:10px 0; font-size:14.5px; }
+  .stackrow .k { color:var(--accent); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; padding-right:14px; }
+  .foot { margin-top:60px; padding-top:18px; border-top:1px solid rgba(0,180,216,.3); color:var(--fg-dim); font-size:13px; }
+  @media (max-width:599px){ .stackrow { grid-template-columns:1fr; } .stackrow .k { padding-bottom:2px; } }
+  @media print {
+    :root { --bg:#fff; --bg-card:#f6f7fa; --bg-deep:#eef0f5; --fg:#111; --fg-dim:#444; }
+    body { background:#fff; color:#111; } p,li,td { color:#222 !important; } strong { color:#000; }
+    .card,.rung { border-color:#bbb; page-break-inside:avoid; }
+    .card.answer { background:#eef6fb; } a { color:var(--accent-dark); } h1,h2 { color:#111; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brandbar">
+  <div class="co">AI-Native <span>Manufacturing</span></div>
+  <div class="doc">Reference architecture companion · published by Final Frontier Manufacturing · Apache-2.0</div>
+</div>
+
+<h1>The NPI Operating System<br><span class="thin">Manufacturing Graph · Bounded AI · Controlled-Plane Stack</span></h1>
+<p class="meta">2026-07-25 · Companion to <a href="REFERENCE-ARCHITECTURE.md">REFERENCE-ARCHITECTURE.md</a> — this document makes §5 (ontology &amp; provenance), §7 (bounded AI), and §11 (compliance as architecture) concrete for the hardest workflow a job shop runs: new-product introduction, from customer drawing to certified first article. Generalized from a production implementation.</p>
+
+<div class="card answer">
+  <div class="kicker">The position</div>
+  <p><strong>Build an NPI operating system, not an autonomous "AI machinist."</strong> The durable asset is a structured digital thread tying customer intent → manufacturing intent → executable artifacts → measured results. Deterministic kernels compute the physical facts; bounded models reason over them; humans own decisions until each narrow capability earns autonomy with evidence. The moat is not the frontier model — it is the shop's owned mapping between design intent, manufacturing decisions, executable practice, and measured outcomes. Better models keep raising the value of that substrate instead of forcing a rewrite.</p>
+  <p style="margin-bottom:0">This is also what the evidence says works. Across the 2023–26 research literature and every serious commercial system we surveyed, the convergent production pattern is: <em>deterministic B-rep/geometry interrogation for features, shop-tunable rules for manufacturability, and ML confined to three jobs — document extraction, similarity search, and regression on the shop's own historical outcomes.</em> Vision-language models must never read a dimension off pixels; language models must never invent a number; both are excellent at reasoning over typed, structured facts.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="n">1</span>The Core Object: A Manufacturing Graph</h2>
+
+<p>Every job becomes a versioned graph. Today the four things the graph ties together live in disconnected places — a PDF someone reads once, a programmer's head, an ERP routing, a stack of inspection reports — and the connective tissue is redrawn informally on every job. The graph writes that connective tissue down as data instead of losing it at every handoff.</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Node kind</th><th>What it captures</th></tr>
+  <tr><td><strong>Source</strong></td><td>A PDF region, a STEP face/entity, a PO clause, a customer spec paragraph — the exact place a fact came from</td></tr>
+  <tr><td><strong>Requirement</strong></td><td>Dimension, tolerance, material, finish, marking, certification</td></tr>
+  <tr><td><strong>Feature</strong></td><td>Hole, pocket, slot, bore, sealing face, thin wall — the geometry a requirement attaches to</td></tr>
+  <tr><td><strong>Process state</strong></td><td>Saw blank, Op10 result, heat-treated state, plated state, finished state — the part <em>as it exists</em> at a point in its routing</td></tr>
+  <tr><td><strong>Setup</strong></td><td>Machine, orientation, WCS, fixture, and which features are accessible from it</td></tr>
+  <tr><td><strong>Operation</strong></td><td>Rough, finish, drill, EDM, inspect, passivate — a step that transforms process state</td></tr>
+  <tr><td><strong>Resource</strong></td><td>Machine, tool assembly, holder, fixture, gage, CMM</td></tr>
+  <tr><td><strong>Characteristic</strong></td><td>Requirement + inspection method + frequency + result (AS9102-aligned)</td></tr>
+  <tr><td><strong>Decision</strong></td><td>The selected route, the rejected alternatives, and the engineer's rationale</td></tr>
+  <tr><td><strong>Risk</strong></td><td>Unreachable tolerance, distortion, tool access, finish buildup — a hazard named before it becomes a defect</td></tr>
+  <tr><td><strong>Outcome</strong></td><td>Actual cycle time, tool life, inspection results, NCR/rework</td></tr>
+</table>
+</div>
+
+<p>Most of these already have partial homes in the <a href="https://github.com/ffmfg-tal/precision-manufacturing-ontology">precision-manufacturing ontology</a>. The graph's real contribution is making <strong>Decision</strong> and <strong>Risk</strong> first-class, attributed nodes — today they exist only as tribal knowledge or, at best, a comment in a routing.</p>
+
+<h3>Assertion metadata — the load-bearing discipline</h3>
+<p>Every assertion in the graph, regardless of node kind, carries four things:</p>
+<ol>
+  <li><strong>Provenance</strong> — the exact PDF box, STEP entity, database record, or human it traces to.</li>
+  <li><strong>Status</strong> — one of <code>extracted | computed | proposed | approved</code>: a fact read from a source document, a deterministic calculation, an AI proposal, or an approved human decision.</li>
+  <li><strong>Confidence + assumptions</strong> — how sure, conditioned on what.</li>
+  <li><strong>Revision/approval history</strong> — who changed it, when, under what authority.</li>
+</ol>
+<p>The rule this enforces: <strong>an AI inference must never silently become authoritative customer intent.</strong> Status transitions are explicit, attributed events — never an implicit upgrade from <code>proposed</code> to <code>approved</code> because nobody objected. This is the provenance-and-verification substrate of the reference architecture (§5) applied to a whole job's reasoning chain instead of individual facts.</p>
+
+<!-- ============================================================ -->
+<h2><span class="n">2</span>Partitioned by Classification</h2>
+
+<p>For a defense-adjacent shop, the graph is <strong>partitioned by data classification, not unified</strong> — a consequence of ITAR/CUI handling requirements, not a modeling choice:</p>
+<ul>
+  <li>The <strong>controlled technical-data plane</strong> — sources, geometry, requirements, features, characteristics, callout↔face links, and the decisions made about them — lives in an isolated environment purpose-built for CUI (the reference stack in §3).</li>
+  <li>The <strong>uncontrolled operational plane</strong> — job status, capacity, schedule, resources, cross-cutting registries — lives in the commercial canonical spine.</li>
+  <li>Cross-partition references are <strong>opaque IDs only</strong>: navigation, not data. No permissive CORS, no cross-plane embeds, no server-side payload transfer between planes.</li>
+  <li><strong>The ERP remains system of record</strong> for routing, jobs, and actuals. The graph references those objects by ID and holds what an ERP structurally cannot: intent, rationale, provenance, rejected alternatives.</li>
+</ul>
+<p>A controlled job's graph is therefore never one queryable object in one place. That is by design, not a gap to close later. Industry standards — QIF, STEP AP242 PMI, CMM program formats — are interchange formats at the boundary, never the internal data model.</p>
+
+<!-- ============================================================ -->
+<h2><span class="n">3</span>The Controlled-Plane Reference Stack</h2>
+
+<p>This is a concrete, running shape for the controlled plane: an AWS GovCloud (US) file-and-AI plane <strong>designed against NIST SP 800-171 (CMMC Level 2) controls</strong>, buildable by a small team, with the audit trail as the system rather than a report generated from it. Everything below is serverless-managed — there is no fleet to patch and no VPN to babysit.</p>
+
+<div class="stackrow"><div class="k">Partition</div><div>AWS GovCloud (US). The boundary is the partition itself: controlled data, the compute that processes it, and the AI lane that reads it all live inside; nothing outside ever holds payloads.</div></div>
+<div class="stackrow"><div class="k">Object store</div><div>S3, versioned, KMS customer-managed key, TLS-only bucket policy. The <strong>S3 version-id is the universal immutable reference</strong> — every derived artifact records exactly which bytes it came from. Archive-never-delete retention posture.</div></div>
+<div class="stackrow"><div class="k">Metadata + audit</div><div>DynamoDB tables for file metadata and an <strong>append-only events table: one event per access decision — allow <em>and</em> deny — with dual attribution</strong> (service principal + authenticated human) on every write (SP 800-171 §3.3 / AU-2, AU-3, AU-11). CloudTrail S3 data events land in a separate audit bucket.</div></div>
+<div class="stackrow"><div class="k">Identity</div><div>Enterprise IdP (e.g., Entra ID) via OIDC, <strong>fail-closed</strong> middleware — the app never has in-house login. Device-compliance and <strong>US-persons group claims</strong> gate every request (ITAR); a missing claim is a deny, and the deny is an event.</div></div>
+<div class="stackrow"><div class="k">Data path</div><div>Presigned URLs move bytes browser↔S3 directly — <strong>application compute never touches file payloads</strong>. The web UI is served from inside the partition; DNS points at the partition with no commercial CDN or proxy in the data path. Downloads are attributable checkouts (soft-lock awareness, not hard locks).</div></div>
+<div class="stackrow"><div class="k">AI lane</div><div><strong>In-partition Bedrock is the only model lane that ever sees controlled technical data.</strong> Commercial AI tools never do. Model IDs are pinned by configuration, not code — the pipeline is model-agnostic by design.</div></div>
+<div class="stackrow"><div class="k">Pipelines</div><div>SQS-driven workers per capability: two-pass drawing extraction (transcribe, then classify into AS9102-style characteristics), STEP parsing to viewer meshes + global metrics, and a deterministic <strong>geometry-facts service</strong> (B-rep interrogation: surface census, feature recognition, access-direction/setup signals) whose output feeds the reasoning lane as typed JSON.</div></div>
+<div class="stackrow"><div class="k">Hygiene</div><div><strong>Logs are CUI-free by construction</strong> — IDs, counts, timings, never payloads or geometry. No third-party telemetry, error reporting, or log shipping in-partition. Derived artifacts carry CUI banners and provenance. Secrets live in the platform secret store, validated at the boundary; never in repos.</div></div>
+
+<div class="card warn">
+  <div class="kicker">Honest scope note</div>
+  <p style="margin-bottom:0">"Designed against controls" is not "assessed." A stack like this generates the objective evidence CMMC Level 2 asks for as a byproduct of operating — that is the point of compliance-as-architecture (§11) — but certification is an assessment outcome, not an architecture property. Claim the architecture; earn the certificate.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="n">4</span>Bounded AI: The Rules With Evidence Behind Them</h2>
+
+<ul>
+  <li><strong>Feed models typed, structured facts — never raw geometry, never pixels-for-measurement.</strong> The measured record is unambiguous: LLMs working over a typed geometry API make near-zero reasoning/syntax errors, while frontier vision models misread dimensions and wrap wrong numbers in plausible prose. Renders verify topology; they never measure.</li>
+  <li><strong>Numbers come from retrieval or deterministic computation, cited.</strong> Feeds, speeds, tolerances, prices: the model narrates, flags risk, and explains outliers; a kernel or a regression on the shop's own actuals computes. Evidence-linked answers double as AS9100 objective evidence.</li>
+  <li><strong>Setup and workholding output is ranked hypotheses with geometric evidence attached</strong> — setup-dependent reasoning is measurably the hardest tier for both learned models and LLMs. Humans sequence and approve.</li>
+  <li><strong>Expect ~10% extraction error even from good pipelines; design the cross-check.</strong> Print-extracted requirements are validated against model-derived facts, and every human correction is logged — the correction stream becomes an evaluation corpus nobody else has.</li>
+  <li><strong>G-code and CMM motion always come from the CAM/CMM system plus an approved post — never from a language model.</strong> AI generates <em>CAM intent</em> (setup, stock state, workholding concept, feature-to-operation allocation, verification requirements); the deterministic toolchain generates paths.</li>
+</ul>
+
+<h3>The autonomy registry — no global trust setting</h3>
+<p>"AI planning" never gets one trust dial. Every narrow capability has a registry record — scope, model version, validation set and measured performance, consequence-of-failure class, current authority — and advances independently through five rungs:</p>
+
+<div class="ladder">
+  <div class="rung"><b>1 · Observe</b>Runs invisibly against completed jobs. Default for every new capability.</div>
+  <div class="rung"><b>2 · Suggest</b>Human accepts or rejects each output.</div>
+  <div class="rung"><b>3 · Draft</b>AI creates downstream artifacts; human approves before effect.</div>
+  <div class="rung"><b>4 · Exception review</b>Automatic within a validated envelope; humans see the exceptions.</div>
+  <div class="rung"><b>5 · Closed loop</b>Automatic execution plus monitoring.</div>
+</div>
+
+<p>Promotion is earned per task, material family, machine class, part/process class, customer/quality level, and model version — hole recognition may reach closed-loop while five-axis workholding stays advisory indefinitely. A model swap re-validates authority. Every promotion is an attributed event with the evidence attached: default-deny, applied to AI capability.</p>
+
+<h3>The model gateway</h3>
+<p>Every model integration sits behind versioned prompts, typed input/output contracts, and configuration-pinned model IDs; every proposal is recorded with model ID, prompt version, and input hash. When a better model appears, <strong>replay historical jobs in shadow mode against the approved-outcome corpus</strong> and compare before switching. Nothing downstream cares which model generated a proposal — which is exactly what makes the substrate, not the model, the asset.</p>
+
+<!-- ============================================================ -->
+<h2><span class="n">5</span>Human Authority</h2>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Domain</th><th>AI initially</th><th>Human owner</th></tr>
+  <tr><td>Requirement extraction</td><td>Extract and reconcile</td><td>Manufacturing / quality engineer</td></tr>
+  <tr><td>Feature recognition</td><td>Propose groups and relationships</td><td>Manufacturing engineer</td></tr>
+  <tr><td>Route planning</td><td>Generate alternatives, with risks</td><td>Manufacturing engineer</td></tr>
+  <tr><td>Setup / workholding</td><td>Propose and analyze</td><td>Engineer / programmer</td></tr>
+  <tr><td>Tool selection</td><td>Rank qualified assemblies from the shop's crib</td><td>Programmer</td></tr>
+  <tr><td>Toolpaths</td><td>Prepare templates / skeletons</td><td>Programmer</td></tr>
+  <tr><td>Inspection coverage</td><td>Generate characteristic plan</td><td>Quality engineer</td></tr>
+  <tr><td>CMM execution</td><td>Generate skeleton</td><td>CMM programmer</td></tr>
+  <tr><td>Commercial estimate</td><td>Calculate from approved assumptions</td><td>Estimator</td></tr>
+  <tr><td><strong>Release</strong></td><td><strong>Never unilateral</strong></td><td><strong>Authorized human</strong></td></tr>
+</table>
+</div>
+
+<p>The interface is a part-centric engineering workbench — print, model, plan, requirements, risks, and approvals on one screen, with humans editing structured decisions rather than rewriting generated reports. The accountability seam is permanent (§8); the verification burden is what narrows.</p>
+
+<!-- ============================================================ -->
+<h2><span class="n">6</span>How It Improves Without Training Models</h2>
+
+<p>Capture the delta between the AI proposal, the engineer-approved plan, the CAM implementation, shop-floor execution, and the inspection outcome. That single habit yields: better retrieval examples, updated deterministic rules, better standard process recipes, better estimates and risk priors, a permanent evaluation corpus, and automatic shadow-replay whenever a better model ships. No fine-tuning required to start — and if fine-tuning ever pays, the labeled dataset already exists.</p>
+
+<h3>Build posture</h3>
+<p>This document is a north star, not a build plan. Implementation grows <strong>one consumer-driven vertical slice at a time</strong> — each slice adds only the graph objects it consumes, in the system that needs them. No big-bang graph schema, no upfront unification of the planes, no node types built before something writes to them. The first real nodes are the ones NPI touches first: extracted requirements and computed geometry facts, joined into characteristic↔feature links a human can confirm in seconds.</p>
+
+<div class="foot">
+  <p><strong>Provenance of this document:</strong> synthesized 2026-07-25 by Final Frontier Manufacturing from an external architecture memo (reconciled against production constraints: the CUI partition, ERP as system of record, small-team sequencing) and a five-thread survey of the 2018–2026 feature-recognition, LLM/CAD, and drawing-understanding literature plus the commercial landscape. Drafted with Claude; direction and approval by FFMFG engineering. Published under the repository's Apache-2.0 license. Practice what §5 preaches: this page is an <code>approved</code> assertion, and its sources are named.</p>
+</div>
+
+</div>
+</body>
+</html>
