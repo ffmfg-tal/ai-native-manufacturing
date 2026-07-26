@@ -10,7 +10,7 @@ This repository is a published, vendor-neutral map of how to close that gap: a c
 
 → **[REFERENCE-ARCHITECTURE.md](REFERENCE-ARCHITECTURE.md)** — the full document.
 
-→ **[npi-operating-system.html](npi-operating-system.html)** — companion page: the NPI operating system. Makes §5/§7/§11 concrete for new-product introduction — the manufacturing graph (assertion provenance and `extracted | computed | proposed | approved` status), the classification-partitioned data planes, a controlled-plane stack on AWS GovCloud designed against NIST SP 800-171 (CMMC L2) controls, the per-capability autonomy registry, and the model gateway with shadow replay.
+→ **[npi-operating-system.md](npi-operating-system.md)** — companion document: the NPI operating system. Makes §5/§7/§11 concrete for new-product introduction — the manufacturing graph (assertion provenance and `extracted | computed | proposed | approved` status), the classification-partitioned data planes, a controlled-plane stack on AWS GovCloud designed against NIST SP 800-171 (CMMC L2) controls, a cited survey of what state-of-the-art print/model extraction actually achieves, and the proposal that is new here: dual deterministic-first lanes (software extraction from PDF and B-rep) reconciled by iterative, narrow-contract LLM passes under assertion-status governance.
 
 It is one long-form narrative with diagrams, written for people who build manufacturing software. The shape, in brief:
 
