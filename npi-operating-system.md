@@ -10,7 +10,7 @@
 
 **Build an NPI operating system, not an autonomous "AI machinist."** The durable asset is a structured digital thread tying customer intent → manufacturing intent → executable artifacts → measured results. Deterministic kernels compute the physical facts; bounded models reason over them; humans own decisions until each narrow capability earns autonomy with evidence. The moat is not the frontier model — it is the shop's owned mapping between design intent, manufacturing decisions, executable practice, and measured outcomes. Better models keep raising the value of that substrate instead of forcing a rewrite.
 
-This is also what the evidence says works. Across the 2018–2026 research literature and the commercial landscape, the convergent production pattern is: *deterministic geometry interrogation for features, shop-tunable rules for manufacturability, and machine learning confined to three jobs — document extraction, similarity search, and regression on the shop's own historical outcomes.* Vision models must never read a dimension off pixels; language models must never invent a number; both are excellent at reasoning over typed, structured facts. Section [4](#4-what-the-state-of-the-art-actually-is) lays out the measured evidence; section [5](#5-what-we-propose-that-is-new) states what this architecture adds to it.
+This is also what the evidence says works. Across the 2018–2026 research literature and the commercial landscape, the convergent production pattern is: *deterministic geometry interrogation for features, shop-tunable rules for manufacturability, and machine learning confined to three jobs — document extraction, similarity search, and regression on the shop's own historical outcomes.* Vision models must never *measure* geometry from pixels; language models must never invent a number; both are already spectacular at reading documents and reasoning over typed, structured facts — and getting better every model generation. Section [4](#4-what-the-state-of-the-art-actually-is) lays out the measured evidence and works it forward; section [5](#5-what-we-propose-that-is-new) states what this architecture adds to it.
 
 ## 1. The core object: a manufacturing graph
 
@@ -77,14 +77,13 @@ New-product introduction begins with two artifacts: a 2D print (still the contra
 
 ### 4.1 Reading the print
 
-The field converged on a **detect-then-parse** architecture: first *localize* every callout on the sheet (oriented-bounding-box detectors, or vector-PDF coordinates when available), then *read each crop* into structured data. The difference is not incremental:
+The published record traces a steep capability curve — read it as a trajectory, not a verdict:
 
-- Frontier VLMs reading a whole sheet zero-shot miss most of it: GPT-4o measured at **25.4% recall** (F1 35.5) on GD&T extraction, and Claude 3.5 Sonnet at a **56% hallucination rate** — inventing callouts that are not there ([Khan et al. 2024](https://arxiv.org/abs/2411.03707)).
-- The same task run detect-then-parse reaches **F1 93–97 with ~5–11% hallucination** ([2505.01530](https://arxiv.org/abs/2505.01530), [2506.17374](https://arxiv.org/abs/2506.17374)); a small fine-tuned open model (Florence-2, 0.23B parameters) beat frontier zero-shot by **+52 F1 points**.
-- Structured *numeric* content parses far better than free text: **F1 0.963 for numerical fields vs 0.672 for prose notes** ([2510.21862](https://arxiv.org/abs/2510.21862)) — which is precisely where a frontier LLM is strongest, arguing for a division of labor within the print lane itself.
-- No large public dataset of annotated drawings exists. Every serious pipeline trains on private or synthetic data — which makes a shop's own logged corrections a genuinely scarce asset.
-
-Two corollaries: localization boxes give you ballooning and AS9102 characteristic accounting nearly for free; and even the best pipelines need a downstream cross-check for the residual ~5–10% error.
+- **2024-generation** frontier models reading a whole sheet zero-shot missed most of a dense drawing: GPT-4o measured at **25.4% recall** (F1 35.5) on GD&T extraction, Claude 3.5 Sonnet at a **56% hallucination rate** ([Khan et al. 2024](https://arxiv.org/abs/2411.03707)). Those numbers date the *models*, not the task.
+- The same task run **detect-then-parse** (localize every callout with an OBB detector or vector-PDF coordinates, then read each crop) reached **F1 93–97 with ~5–11% hallucination** with the same generation of models ([2505.01530](https://arxiv.org/abs/2505.01530), [2506.17374](https://arxiv.org/abs/2506.17374)) — proof the gap was engineering, not physics.
+- **Current-generation** frontier models (the Claude Opus 5 / Fable class, late 2026) routinely one-shot clean prints end-to-end; in our production pipeline, a two-pass frontier extraction reads a complete aerospace drawing — dimensions, feature control frames, datums, notes, threads, finishes — without error. Public benchmarks lag frontier capability by roughly a model generation; expect the raw-accuracy motivation for cropping to keep fading.
+- What does **not** fade: **location anchoring as evidence.** A characteristic without a sheet anchor can be *correct* but not *cheaply verifiable* — the anchor is what makes ballooning, AS9102 characteristic accounting, revision-to-revision diffs, and the two-second human confirm possible, and what makes an extraction *repeatable* across model versions. Anchor because the QMS demands durable evidence, not because the model needs help. At sufficient capability the detector and the reader collapse into one model call — the anchored output contract survives either way.
+- Structured *numeric* content parses far better than free text (**F1 0.963 vs 0.672** in same-era pipelines, [2510.21862](https://arxiv.org/abs/2510.21862)), and no large public dataset of annotated drawings exists — a shop's own logged corrections remain a genuinely scarce asset regardless of how good models get.
 
 ### 4.2 Reading the model
 
@@ -96,7 +95,9 @@ For machining-feature recognition from CAD, the production-grade answer is still
 
 ### 4.3 What language and vision models can and cannot do
 
-- **Never let a vision model read a measurement.** Frontier VLMs systematically fail at indicator localization — judging *where* a value sits relative to a scale or feature — and wrap wrong numbers in plausible reasoning ([MeasureBench 2025](https://arxiv.org/abs/2510.26865)). On multiple-choice questions about rendered mechanical parts, the best frontier model scores **61%** ([CAD-VQA 2024](https://arxiv.org/abs/2409.02253)). Renders are for verifying topology, never for measuring.
+The benchmarks here are 2024–25-generation and capability has visibly moved since — but the *shape* of the failure modes is the durable finding. Distinguish two tasks that look similar and are not: **reading a printed value** (transcribing the callout text on a drawing — approaching solved at the frontier) and **measuring unprinted geometry from pixels** (inferring a dimension nobody wrote down, from a render or photo — still unreliable):
+
+- **Don't let a vision model *measure*.** VLMs systematically fail at indicator localization — judging *where* a value sits relative to a scale or feature — and wrap wrong numbers in plausible reasoning ([MeasureBench 2025](https://arxiv.org/abs/2510.26865)); frontier models scored **61%** on multiple-choice questions about rendered mechanical parts ([CAD-VQA 2024](https://arxiv.org/abs/2409.02253)). Reading callout text is a different, easier task and today's models are excellent at it. Renders verify topology; the B-rep measures.
 - **LLMs over a typed geometry API barely fail.** In the closest published benchmark, essentially all errors came from perceptual grounding (which faces constitute "the part"); across 111 questions the LLM made **one reasoning error and zero syntax errors** once it worked against typed geometry properties ([QueryCAD 2024](https://arxiv.org/abs/2409.08704)). A pipeline whose features come from deterministic B-rep analysis rather than segmentation of renders sidesteps the failing component entirely.
 - **The field converged on the neurosymbolic split from both directions**: geometry facts + graph features feeding an LLM reasoning agent, with renders used only as a verification check ([AgentsCAD 2026](https://arxiv.org/abs/2607.02448)); knowledge-grounded retrieval beating frontier models by ~25 points on machining Q&A precisely because numeric process parameters must come from evidence, not the model ([ARKNESS 2025](https://arxiv.org/abs/2506.13026)). Setup-dependent reasoning is measurably the hardest tier even for trained models ([BenDFM 2026](https://arxiv.org/abs/2603.13102)) — rank hypotheses with evidence attached; let humans sequence and approve.
 
@@ -107,6 +108,17 @@ Associating each print callout with the model faces it governs — the thing tha
 - Commercial FAI tooling automates sheet ballooning (balloons live on the PDF) and MBD ballooning (PMI already attached to faces). **No commercial tool cross-walks a 2D print onto a bare 3D model's faces.**
 - Exactly one published recipe exists (Feb 2026): deterministic candidate scoring (type gate, dimensional agreement, multiplicity) with LLM escalation on ambiguous cases and single human review — **F1 0.86**, against **F1 0.41 for the deterministic pass alone**; the LLM stage participated in 96% of decisions ([2602.18296](https://arxiv.org/abs/2602.18296)). The LLM is load-bearing here — but only *after* both sides have been reduced to typed candidates.
 - There is no public dataset for this task at all.
+
+### 4.5 Designing for the capability curve
+
+Assume every number in this section improves — the frontier already moved between the papers above being written and this document being published. The architecture's job is to make that improvement *consumable* rather than disruptive:
+
+- **A new model is an eval run, not a rewrite.** The model gateway (§6) shadow-replays the approved-outcome corpus against each new frontier model; adoption is a comparison, days after release.
+- **Authority rides the curve with evidence.** The autonomy registry re-baselines each capability per model version — as models strengthen, capabilities climb from `suggest` toward `closed loop` on measured performance, not vibes.
+- **The deterministic lanes migrate roles, they don't retire.** As one-shot extraction saturates, computed geometry shifts from accuracy-critical scaffolding to *independent verification*: a second derivation of the same fact, exact and nearly free, is what makes increasingly-capable model output cheap to trust — and what catches the errors that are in the *documents*, which no amount of model intelligence fixes.
+- **The fixed points don't move with intelligence:** provenance and assertion status (evidence is a QMS requirement, not a model crutch), cross-lane validation (a drawing/model conflict is a customer RFI at any IQ), numbers-from-source, and human release authority.
+
+Don't architect around today's model weaknesses; architect for verifiable delegation at any capability level.
 
 ## 5. What we propose that is new
 
@@ -119,7 +131,7 @@ No published system runs the whole loop. The closest precedents each validate on
 **Then iterative LLM passes over the two lanes' structured outputs**, each pass with a narrow contract and each output written as a `proposed` assertion:
 
 1. **Reconcile** — map each extracted characteristic to candidate features via deterministic gates (type, value, multiplicity, datum priors); escalate only ambiguous cases to the LLM with the callout crop plus candidate JSON.
-2. **Cross-validate** — the print's residual ~5–10% extraction error is caught against computed geometry (a ⌀.250 callout with no ⌀.250-compatible cylinder anywhere is a flag), and model/drawing disagreement is **surfaced as an RFI, never resolved silently by the model**.
+2. **Cross-validate** — residual extraction error is caught against computed geometry (a ⌀.250 callout with no ⌀.250-compatible cylinder anywhere is a flag), and model/drawing disagreement is **surfaced as an RFI, never resolved silently by the model**. This pass matters *more*, not less, as extraction saturates: a perfect reader faithfully extracts a wrong drawing — cross-lane checks catch document errors, not just model errors.
 3. **Reason** — only over the fused, provenance-tagged record: manufacturability risks against shop-tunable thresholds, setup hypotheses ranked with geometric evidence attached, cost drivers narrated while regression on the shop's own actuals computes the numbers.
 
 **Humans approve; the deltas compound.** Every confirmation or correction is an attributed event promoting `proposed` → `approved`. That stream is simultaneously the audit trail, the evaluation corpus for shadow-replaying new models, and — because no public dataset exists for either the drawing side or the join — a training asset competitors cannot download.
